@@ -1,0 +1,9 @@
+Operator input
+Sender: {{senderName}} [{{senderId}}]
+Instruction: {{content}}
+
+--- Live BDI snapshot ---
+{{context}}
+
+{{episodicMemory}}
+{{reflections}}

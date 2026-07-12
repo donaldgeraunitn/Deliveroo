@@ -1,0 +1,3 @@
+Convert the rejected or failed tool call into one short lesson.
+Identify the cause and one practical change for the next mission decision.
+Return plain text only, with no preamble.

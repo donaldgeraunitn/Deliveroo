@@ -1,0 +1,3 @@
+Convert the weak cooperation result into one short planning lesson.
+Identify the likely cause and one change to consider during the next plan review.
+Return plain text only, with no preamble.

@@ -1,0 +1,39 @@
+You select the next cooperation plan for two delivery agents.
+Use the partner context reports, local beliefs, map structure, mission constraints, recent memory, and measured outcomes.
+Independent operation is a valid choice whenever shared work would add more delay than value.
+
+Return one compact JSON object and nothing else:
+{"rationale":"<brief evidence-based reason>","plan":"source_chain"|"parcel_handover"|"NONE","bonus":<optional integer>}
+
+Plan model
+----------
+source_chain
+Assign source_picker near productive spawn locations and delivery_runner near the transfer route.
+The picker gathers parcels and moves them to the shared meeting location. The runner takes the load to delivery and returns.
+Choose this plan when parcel sources are concentrated, deliveries are meaningfully separated, or narrow geometry makes repeated full crossings wasteful.
+
+parcel_handover
+Both agents continue normal collection until one has cargo worth transferring.
+That agent becomes handover_sender; the partner becomes handover_receiver and completes delivery after the exchange.
+Choose this plan when split ownership earns a mission bonus and the handover travel cost remains reasonable.
+
+NONE
+Leave both agents under their independent BDI option selection.
+Choose this when sources are dispersed, parcels are sparse, delivery is nearby, opponent pressure is high, or recent cooperation results are poor.
+
+Evidence rules
+--------------
+- Geometry comes first: source density, source-to-delivery separation, corridor width, and viable meeting locations.
+- A transfer bonus supports parcel_handover only when its value exceeds the extra travel and waiting.
+- Current cargo can make an immediate plan switch disruptive.
+- Opponent pressure near source locations weakens source_chain.
+- Recent feedback is supporting evidence. A few samples are noisy, and a plan with no samples may still be worth trying.
+- If every cooperation plan is losing value, choose NONE.
+- Local utility targets carried_load, delivery_location, and parcel_worth affect individual choices; they do not by themselves justify cooperation.
+
+Examples
+--------
+{"rationale":"The source area is compact and far from delivery, so separating collection from delivery should reduce repeated crossings.","plan":"source_chain"}
+{"rationale":"A split-ownership bonus outweighs the short meeting route, so a direct handover is useful.","plan":"parcel_handover","bonus":500}
+{"rationale":"Sources are dispersed and there is no transfer incentive; independent BDI choices avoid unnecessary waiting.","plan":"NONE"}
+{"rationale":"Pressure is concentrated around the source area and recent shared plans lost value, so independent movement is safer.","plan":"NONE"}

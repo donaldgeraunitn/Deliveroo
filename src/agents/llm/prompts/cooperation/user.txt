@@ -1,0 +1,15 @@
+--- Cooperation roster ---
+{{roster}}
+
+--- Map evidence ---
+{{geometry}}
+
+--- Local BDI context ---
+{{context}}
+{{missionNote}}
+{{episodicMemory}}
+{{reflections}}
+--- Measured plan outcomes ---
+{{performance}}
+
+Select the plan that is justified now. Return only the required JSON object.

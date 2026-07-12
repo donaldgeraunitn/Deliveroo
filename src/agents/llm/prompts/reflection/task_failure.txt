@@ -1,0 +1,3 @@
+Convert the failed agent task into one short lesson.
+State the likely cause and one concrete adjustment for a future target choice.
+Return plain text only, with no preamble.

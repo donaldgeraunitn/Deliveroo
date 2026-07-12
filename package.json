@@ -1,0 +1,24 @@
+{
+	"name": "deliveroo",
+	"version": "1.0.0",
+	"description": "Autonomous Deliveroo.js agents with BDI planning, cooperation, and optional LLM mission control.",
+	"author": "Donald Gera, Ejaz Ahmed",
+	"license": "ISC",
+	"type": "module",
+	"main": "src/main.js",
+	"scripts": {
+		"test": "node --test",
+		"start:bdi": "cross-env _DEBUG= MODE=bdi node --env-file-if-exists=.env src/main.js",
+		"start:llm": "cross-env _DEBUG= MODE=llm node --env-file-if-exists=.env src/main.js",
+		"start:both": "cross-env _DEBUG= MODE=both node --env-file-if-exists=.env src/main.js",
+		"dev:bdi": "cross-env MODE=bdi node --env-file-if-exists=.env src/main.js",
+		"dev:llm": "cross-env MODE=llm node --env-file-if-exists=.env src/main.js",
+		"dev:both": "cross-env MODE=both node --env-file-if-exists=.env src/main.js"
+	},
+	"dependencies": {
+		"@unitn-asa/deliveroo-js-sdk": "^1.3.0",
+		"@unitn-asa/pddl-client": "^0.0.37",
+		"cross-env": "^10.1.0",
+		"openai": "^6.38.0"
+	}
+}
